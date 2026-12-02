@@ -40,3 +40,11 @@ For each website lead (`leads/<id>` in the page's database, or an Onboarding Lea
 Interest mapping from the lead record: `want = sif-decoder` or `doc = D` → SIF Decoder; batch / starter / register / decoder source → NISM V-D batch;
 `waitlist` → Batch waitlist; `source = lms` → LMS access; `source = notify` → Batch alerts; webinar click → SIF webinar.
 `vd = Certified` → Certified; `vd = Not yet / No` → Not certified.
+
+## Where it runs
+
+On Vercel, `api/lead.js` applies these rules the moment a form is submitted (the page posts every lead and every
+update to `/api/lead`). It needs three Vercel environment variables from a Zoho **Self Client** (api-console.zoho.in,
+scope `ZohoCRM.modules.ALL`): `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`
+(`ZOHO_ACCOUNTS_URL` / `ZOHO_API_DOMAIN` default to the India data centre). Until they are set, leads are written to the
+Vercel function logs (`SIF_LEAD ...`).

@@ -2081,7 +2081,7 @@ async function updateLead(id, fields){
   const p = savedLead() || {}; store.set("ap_sif_lead", JSON.stringify({...p, ...fields}));
   if (!id) return;
   const db = await getDb();
-  if (!db) { await postLead({id, update: true, ...fields, updatedAt: new Date().toISOString()}); return; }
+  if (!db) { await postLead({id, update: true, arn: p.arn, mobile: p.mobile, ...fields, updatedAt: new Date().toISOString()}); return; }
   try { await db.doc("leads/" + id).update({...fields, updatedAt: new Date().toISOString()}); } catch(e){}
 }
 

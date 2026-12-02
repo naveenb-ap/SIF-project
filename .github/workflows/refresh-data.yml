@@ -1,0 +1,50 @@
+name: Refresh SIF data (Vercel redeploys on push)
+
+# Every evening after AMFI publishes NAVs (and a morning catch-up), refresh SIF NAVs,
+# returns and the NFO watch from AMFI, rebuild the pages and commit them.
+# Vercel is connected to this branch, so each commit deploys the live site.
+on:
+  schedule:
+    - cron: "55 17 * * *"   # 23:25 IST
+    - cron: "30 3 * * *"    # 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext (reads NFO reopening dates)
+        run: sudo apt-get install -y poppler-utils
+      - name: Refresh from AMFI and rebuild
+        run: |
+          python3 tools/build_pulse.py
+          python3 tools/fetch_sif_navs.py
+      - name: Sanity check (keep the committed data if AMFI returned too little)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          p = json.load(open("landing/pulse-data.json")); n = json.load(open("landing/sifdata.json"))
+          big = max([abs(r.get("chg") or 0) for r in n["rows"]] or [0])
+          if len(p["funds"]) < 30 or len(n["rows"]) < 30 or big > 10:
+              print("AMFI data failed the sanity check; keeping the committed data")
+              subprocess.run(["git", "checkout", "--", "landing"], check=True)
+          PY
+      - name: Commit and push
+        run: |
+          git add landing/sifdata.json landing/pulse-data.json landing/nfo-data.json landing/index.html landing/site.html landing/pulse-embed.html landing/robots.txt
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh SIF data to $(python3 -c 'import json;print(json.load(open("landing/sifdata.json"))["asof"])')"
+          git push
