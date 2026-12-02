@@ -38,10 +38,18 @@ AMC_BY_SITE = {"edelweissmf": "Edelweiss", "hdfcfund": "HDFC", "icicipruamc": "I
 WINDOW_BACK, WINDOW_AHEAD, CLOSED_KEEP = 45, 75, 14
 
 
-def get(path):
-    req = urllib.request.Request(API + path, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+def get(path, tries=4):
+    """AMFI refuses bursts from some hosts (GitHub runners), so retry with backoff."""
+    import time
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(API + path, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception:
+            if k == tries - 1:
+                raise
+            time.sleep(2 * (k + 1))
 
 
 def day(s):
@@ -94,15 +102,22 @@ def reopen_date(pdf_url):
 def build(today=None):
     today = today or (dt.datetime.now(dt.timezone.utc) + IST).date()
 
+    errors = 0
+    try:
+        prev = {r["id"]: r for r in json.loads(OUT.read_text()).get("items", [])}
+    except Exception:
+        prev = {}
+
     def detail(i):
         try:
-            return i, get("/investment-strategy-detail?sif_id=%d" % i).get("data") or []
+            return i, get("/investment-strategy-detail?sif_id=%d" % i).get("data") or [], True
         except Exception:
-            return i, []
+            return i, [], False
 
     cands = []
-    with cf.ThreadPoolExecutor(8) as ex:
-        for i, rows in ex.map(detail, range(1, 131)):
+    with cf.ThreadPoolExecutor(3) as ex:
+        for i, rows, ok in ex.map(detail, range(1, 131)):
+            errors += 0 if ok else 1
             for x in rows:
                 ld = day(x.get("Launch_Date"))
                 if ld and today - dt.timedelta(days=WINDOW_BACK) <= ld <= today + dt.timedelta(days=WINDOW_AHEAD):
@@ -123,13 +138,16 @@ def build(today=None):
                     if it.get("Scheme_Id") == sid:
                         n = it
         except Exception:
-            pass
-        opn = day(n.get("New_Fund_Launch_Date")) or ld
-        cls = day(n.get("New_Fund_Offer_Closure_Date"))
+            errors += 1
+        p0 = prev.get(sid) or {}
+        opn = day(n.get("New_Fund_Launch_Date")) or (dt.date.fromisoformat(p0["open"]) if p0.get("open") else ld)
+        cls = day(n.get("New_Fund_Offer_Closure_Date")) or (dt.date.fromisoformat(p0["close"]) if p0.get("close") else None)
+        if not cls and opn <= today and norm(x.get("Scheme_Name")) in live:
+            continue  # no NFO record and the strategy already trades
         if cls and cls < today - dt.timedelta(days=CLOSED_KEEP):
             continue
         doc = n.get("infoDocumentUrl") or "https://portal.amfiindia.com/spages/%s.pdf" % sid
-        reo = reopen_date(doc) if cls and cls < today else None
+        reo = (reopen_date(doc) or (dt.date.fromisoformat(p0["reopen"]) if p0.get("reopen") else None)) if cls and cls < today else None
         if reo and reo <= today:
             continue
         if cls and cls < today and not reo and norm(x.get("Scheme_Name")) in live:
@@ -140,6 +158,15 @@ def build(today=None):
                       "type": "Interval" if "interval" in (x.get("SchemeType_Desc") or "").lower() else "Open-ended",
                       "open": opn.isoformat(), "close": cls.isoformat() if cls else None, "reopen": reo.isoformat() if reo else None,
                       "min": min_amt(n.get("Minimum_Subscription_Amount") or x.get("Scheme_min_amt")), "doc": doc, "id": sid})
+    # AMFI refused some requests: keep yesterday's entries that are still current rather than dropping them
+    if errors:
+        have = {r["id"] for r in items}
+        for sid, r in prev.items():
+            c = dt.date.fromisoformat(r["close"]) if r.get("close") else None
+            ro = dt.date.fromisoformat(r["reopen"]) if r.get("reopen") else None
+            if sid not in have and (c is None or c >= today - dt.timedelta(days=CLOSED_KEEP)) and not (ro and ro <= today):
+                items.append(r)
+        print("NFO watch: %d AMFI requests failed; kept earlier entries where needed" % errors)
     items.sort(key=lambda r: (r["open"], r["name"]))
     data = {"asof": today.isoformat(), "items": items}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1))

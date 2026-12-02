@@ -2,16 +2,40 @@
  "asof": "2026-12-02",
  "items": [
   {
-   "name": "H-SIF Hybrid Long-Short",
-   "amc": "HDFC",
+   "name": "Infinity Equity Long-Short",
+   "amc": "Kotak Mahindra",
+   "cat": "Equity Long-Short",
+   "type": "Open-ended",
+   "open": "2026-11-17",
+   "close": "2026-12-01",
+   "reopen": "2026-12-10",
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-43.pdf",
+   "id": "S-43"
+  },
+  {
+   "name": "MSIF Hybrid Long-Short",
+   "amc": "Mahindra Manulife",
    "cat": "Hybrid Long-Short",
    "type": "Interval",
-   "open": "2026-11-13",
-   "close": null,
+   "open": "2026-11-27",
+   "close": "2026-12-11",
    "reopen": null,
    "min": "₹10 lakh",
-   "doc": "https://portal.amfiindia.com/spages/S-41.pdf",
-   "id": "S-41"
+   "doc": "https://portal.amfiindia.com/spages/S-44.pdf",
+   "id": "S-44"
+  },
+  {
+   "name": "Altiva Active Asset Allocator Long-Short",
+   "amc": "Edelweiss",
+   "cat": "Active Asset Allocator",
+   "type": "Interval",
+   "open": "2026-12-04",
+   "close": "2026-12-18",
+   "reopen": null,
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-42.pdf",
+   "id": "S-42"
   },
   {
    "name": "H-SIF Equity Ex-Top 100 Long-Short",
@@ -24,6 +48,30 @@
    "min": "₹10 lakh",
    "doc": "https://portal.amfiindia.com/spages/S-47.pdf",
    "id": "S-47"
+  },
+  {
+   "name": "Numa SIF Equity Long-Short",
+   "amc": "Nuvama",
+   "cat": "Equity Long-Short",
+   "type": "Open-ended",
+   "open": "2026-12-04",
+   "close": "2026-12-18",
+   "reopen": null,
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-46.pdf",
+   "id": "S-46"
+  },
+  {
+   "name": "iSIF Sector Rotation Long-Short",
+   "amc": "ICICI Prudential",
+   "cat": "Sector Rotation",
+   "type": "Open-ended",
+   "open": "2026-12-07",
+   "close": "2026-12-21",
+   "reopen": null,
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-45.pdf",
+   "id": "S-45"
   }
  ]
 }
