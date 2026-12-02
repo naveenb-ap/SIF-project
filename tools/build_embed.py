@@ -20,7 +20,7 @@ def build():
     funds = []
     for f in pulse["funds"]:
         g = dict(f)
-        g["d1"] = d1.get(norm(f["brand"]) + "|" + catkey(f["cat"]))
+        g["d1"] = None if f.get("young") else d1.get(norm(f["brand"]) + "|" + catkey(f["cat"]))
         funds.append(g)
     asof = dt.date.fromisoformat(pulse["asof"]).strftime("%-d %b %Y")
     data = json.dumps({"asof": asof, "aum": pulse["aumPeriod"], "funds": funds, "cats": pulse["cats"]}, ensure_ascii=False, separators=(",", ":"))
@@ -30,7 +30,7 @@ def build():
     nfo_path = ROOT / "landing/nfo-data.json"
     rows, cap = build_nfo.render(json.loads(nfo_path.read_text()) if nfo_path.exists() else {"items": []})
     nfo_html = ('<div class="nfo-box"><div class="nfo-head"><h2>SIF NFO watch</h2><p class="sub">' + cap + '</p></div><div class="nfo-list">' + rows +
-                '</div><p class="note">Source: AMFI SIF NFO listings and the strategies’ information documents (ISIDs). Dates are as filed by the fund houses and can change; read the ISID before investing. Listed for information only, not a recommendation. SIFs need a minimum of ₹10 lakh per investor across a fund house’s SIF strategies.</p></div>') if rows else ''
+                '</div><p class="note">Source: AMFI SIF NFO listings and the strategies’ information documents (ISIDs). Dates are as filed by the fund houses and can change; read the ISID before investing. Listed for information only, not a recommendation. SIFs need a minimum of ₹10 lakh per investor across a fund house’s SIF strategies. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Investments in Specialized Investment Fund involves relatively higher risk including potential loss of capital, liquidity risk and market volatility. Please read all investment strategy related documents carefully before making the investment decision.</p></div>') if rows else ''
     html = (TEMPLATE.replace("__DATA__", data).replace("__ASOF__", asof).replace("__NFO__", nfo_html)
             .replace("/*__NFO_CSS__*/", build_nfo.CSS).replace("/*__NFO_JS__*/", build_nfo.JS))
     (ROOT / "landing/pulse-embed.html").write_text(html)
@@ -78,7 +78,7 @@ __NFO__
 <th data-k="aum" class="r"><button>Avg AUM ₹ cr</button></th><th data-k="nav" class="r"><button>NAV ₹</button></th><th data-k="d1" class="r"><button>1D</button></th>
 <th data-k="m1" class="r"><button>1M</button></th><th data-k="m3" class="r"><button>3M</button></th><th data-k="m6" class="r"><button>6M</button></th>
 <th data-k="m12" class="r"><button>12M</button></th><th data-k="si" class="r"><button>Since launch</button></th></tr></thead><tbody></tbody></table></div>
-<p class="note">Source: AMFI SIF NAV and average AUM data (amfiindia.com). NAV and returns on the Regular plan, growth option; 1D on the Direct plan. Returns are absolute, not annualised. Launched is AMFI’s launch date; returns count from the first published NAV, which can be a few weeks later. “–” means there is no NAV for the start of that period. Since-launch returns cover different periods; read them with the launch date. Average AUM for <span id="aum"></span>. For AssetPlus partners (mutual fund distributors) only; not for circulation to investors. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Investments in Specialised Investment Funds involve relatively higher risk, including potential loss of capital, liquidity risk and market volatility. Past performance may or may not be sustained in future. Not a recommendation. Valueplus Technologies Pvt. Ltd. (AssetPlus), ARN-114376.</p>
+<p class="note">Source: AMFI SIF NAV and average AUM data (amfiindia.com). NAV and returns on the Regular plan, growth option; 1D on the Direct plan. Returns are absolute, not annualised. Launched is AMFI’s launch date; returns count from the first published NAV, which can be a few weeks later. “–” means there is no NAV for the start of that period. Returns are not shown for strategies with less than six months of NAV history. Since-launch returns cover different periods; read them with the launch date. Average AUM for <span id="aum"></span>. For AssetPlus partners (mutual fund distributors) only; not for circulation to investors. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Investments in Specialised Investment Funds involve relatively higher risk, including potential loss of capital, liquidity risk and market volatility. Past performance may or may not be sustained in future. Not a recommendation. Valueplus Technologies Pvt. Ltd. (AssetPlus), ARN-114376.</p>
 </div>
 <script>
 const D=__DATA__;const $=s=>document.querySelector(s);const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

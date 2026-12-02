@@ -12,7 +12,7 @@ if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
 html = (ROOT / "landing/site.html").read_text()
-fields = ["id","update","name","mobile","city","arn","noArn","vd","consent","source","want","doc","waitlist","eventClicked","utm_source","utm_medium","utm_campaign","utm_content","ref","referrer","landedAt","visit","at","updatedAt","page"]
+fields = ["id","update","name","mobile","city","arn","noArn","vd","consent","source","want","doc","waitlist","eventClicked","utm_source","utm_medium","utm_campaign","utm_content","ref","nfoAlerts","referrer","landedAt","visit","at","updatedAt","page"]
 form = '<form name="sif-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>' + '<input name="bot-field">' + "".join('<input name="%s">' % f for f in fields) + "</form>"
 html = html.replace("<body>\n", "<body>\n" + form + "\n", 1)
 (OUT / "index.html").write_text(html)

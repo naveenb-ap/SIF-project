@@ -126,6 +126,11 @@ def main():
             row[k] = round((nav / old - 1) * 100, 2) if old and (ld is None or ld <= d) else None
         face = 1000 if nav > 300 else 10
         row["si"] = round((nav / face - 1) * 100, 2)
+        # SEBI advertisement code: no performance for a strategy with under six months of NAV history
+        if row.get("m6") is None:
+            row["young"] = True
+            for k in ("m1", "m3", "m6", "m12", "si"):
+                row[k] = None
         funds.append(row)
     funds.sort(key=lambda f: -(f["aum"] or 0))
 

@@ -208,7 +208,7 @@ def render(data):
             '<span class="nfo-st %s">%s</span>'
             '<div class="nfo-main"><b>%s</b><small>%s · %s · %s · min %s</small></div>'
             '<div class="nfo-win"><span class="nfo-dates">%s – %s</span><i class="nfo-track"><em style="left:%s%%;width:%s%%"></em></i></div>'
-            '<a class="nfo-doc" href="%s" target="_blank" rel="noopener">Strategy document ↗</a></article>' % (
+            '<span class="nfo-cd"></span><a class="nfo-doc" href="%s" target="_blank" rel="noopener">Strategy document ↗</a></article>' % (
                 r["open"], r["close"] or "", r["reopen"] or "", k, esc(label), esc(r["name"]), esc(r["amc"]), esc(r["cat"]), esc(r["type"]), esc(r["min"]),
                 _d(r["open"]), _d(r["close"]) or "TBA", left, width, esc(r["doc"])))
     n_open = sum(1 for r in items if status(r, today)[0] == "open")
@@ -220,7 +220,7 @@ def render(data):
 CSS = """
 .nfo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .nfo-list { display: grid; gap: 8px; }
-.nfo-row { display: grid; grid-template-columns: 200px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 14px; border: 1px solid var(--line, #E1E6EC); border-radius: 12px; background: #fff; }
+.nfo-row { display: grid; grid-template-columns: 200px minmax(0, 1.4fr) minmax(0, 1fr) 120px auto; gap: 8px 16px; align-items: center; padding: 12px 14px; border: 1px solid var(--line, #E1E6EC); border-radius: 12px; background: #fff; }
 .nfo-st { justify-self: start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; line-height: 1.35; }
 .nfo-st.open { background: #E41F26; color: #fff; }
 .nfo-st.soon { background: #E7EEF6; color: #0A4E9B; }
@@ -233,6 +233,8 @@ CSS = """
 .nfo-track em { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: #0A4E9B; }
 .nfo-row:has(.nfo-st.open) .nfo-track em { background: #E41F26; }
 .nfo-doc { font-size: 13px; font-weight: 600; color: #0A4E9B; white-space: nowrap; }
+.nfo-cd { font-size: 12.5px; font-weight: 600; color: #5B6B86; font-variant-numeric: tabular-nums; }
+.nfo-cd b { color: #E41F26; }
 .nfo-note { font-size: 12px; color: var(--muted, #5B6B86); margin-top: 10px; }
 @media (max-width: 860px) { .nfo-row { grid-template-columns: 1fr; } .nfo-doc { justify-self: start; } }
 """
@@ -250,6 +252,14 @@ JS = r"""
     else if (!c || t <= c) { st.className = "nfo-st open"; st.textContent = "Open now" + (c ? " · closes " + f(r.dataset.close) : ""); }
     else { st.className = "nfo-st closed"; st.textContent = "NFO closed " + f(r.dataset.close) + (re ? " · reopens " + f(r.dataset.reopen) : ""); }
   });
+  // countdowns: to the open date, or to the end of the closing day (IST)
+  const left = ms => { const m = Math.max(0, Math.floor(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return (d ? d + "d " : "") + h + "h " + (d ? "" : (m % 60) + "m"); };
+  const cd = () => document.querySelectorAll(".nfo-row").forEach(r => {
+    const el = r.querySelector(".nfo-cd"); if (!el) return;
+    const now = Date.now(), o = new Date(r.dataset.open + "T00:00:00+05:30").getTime(), c = r.dataset.close ? new Date(r.dataset.close + "T23:59:59+05:30").getTime() : null;
+    el.innerHTML = now < o ? "Opens in <b>" + left(o - now) + "</b>" : (c && now <= c) ? "Closes in <b>" + left(c - now) + "</b>" : "";
+  });
+  cd(); setInterval(cd, 60000);
 })();
 """
 

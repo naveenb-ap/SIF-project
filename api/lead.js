@@ -9,7 +9,7 @@
 //
 // Optional: LEAD_WEBHOOK_URL also receives every lead as JSON. With neither set, leads go to the function logs.
 const FIELDS = ["id", "update", "name", "mobile", "city", "arn", "noArn", "vd", "consent", "source", "want", "doc", "waitlist",
-  "eventClicked", "utm_source", "utm_medium", "utm_campaign", "utm_content", "ref", "referrer", "landedAt", "visit", "at", "updatedAt", "page"];
+  "eventClicked", "utm_source", "utm_medium", "utm_campaign", "utm_content", "ref", "nfoAlerts", "referrer", "landedAt", "visit", "at", "updatedAt", "page"];
 
 const ACCOUNTS = process.env.ZOHO_ACCOUNTS_URL || "https://accounts.zoho.in";
 const API = (process.env.ZOHO_API_DOMAIN || "https://www.zohoapis.in") + "/crm/v8";
@@ -77,6 +77,7 @@ async function toZoho(lead) {
   if (s.interest.length) sif.SIF_Hub_Interest = merge(rec && rec.SIF_Hub_Interest, s.interest);
   if (s.nism) sif.NISM_V_D_Status = s.nism;
   if (lead.source) sif.SIF_Hub_Entry = String(lead.source).slice(0, 120);
+  if (lead.nfoAlerts === true) sif.SIF_NFO_Alerts = true;
 
   if (rec && module === "Contacts") {
     if (s.interest.includes("SIF Decoder") && !rec.SIF_Decoder_Downloaded) sif.SIF_Decoder_Downloaded = s.when;
