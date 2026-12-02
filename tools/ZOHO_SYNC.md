@@ -37,7 +37,7 @@ For each website lead (`leads/<id>` in the page's database, or an Onboarding Lea
 6. Website Onboarding Leads whose ARN matches a Partner get `Linked_Partner` set.
 7. Write `zoho: {module, id, match, syncedAt}` back on the website lead so it is never synced twice; on failure leave it for the next run.
 
-Interest mapping from the lead record: `want = sif-decoder` or `doc = D` → SIF Decoder; batch / starter / register / decoder source → NISM V-D batch;
+Interest mapping from the lead record: `want = sif-decoder` or `doc = D` → SIF Decoder; batch / starter / register source → NISM V-D batch;
 `waitlist` → Batch waitlist; `source = lms` → LMS access; `source = notify` → Batch alerts; webinar click → SIF webinar.
 `vd = Certified` → Certified; `vd = Not yet / No` → Not certified.
 
