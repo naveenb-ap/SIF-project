@@ -24,7 +24,8 @@ AMC = {"Altiva": "Edelweiss", "Apex": "Aditya Birla Sun Life", "Arthaya": "Union
        "Diviniti": "ITI", "DynaSIF": "360 ONE", "iSIF": "ICICI Prudential", "Magnum": "SBI",
        "MSIF": "Mahindra Manulife", "qSIF": "Quant", "Sapphire": "Franklin Templeton", "Summit": "Invesco",
        "Titanium": "Tata", "WSIF": "The Wealth Company", "Infinity": "Kotak Mahindra", "Platinum": "Mirae Asset",
-       "Prism": "Jio BlackRock", "RedHex": "HSBC", "Eminence": "AlphaGrep"}
+       "Prism": "Jio BlackRock", "RedHex": "HSBC", "Eminence": "AlphaGrep",
+       "H-SIF": "HDFC", "Numa": "Nuvama", "Select": "Sundaram"}
 CATS = {"Hybrid Long-Short Fund": "Hybrid Long-Short", "Equity Ex-Top 100 Long-Short Fund": "Equity Ex-Top 100",
         "Equity Long-Short Fund": "Equity Long-Short", "Active Asset Allocator Long-Short Fund": "Active Asset Allocator",
         "Sector Rotation Long-Short Fund": "Sector Rotation"}
@@ -55,18 +56,22 @@ def strategy_name(nav_name):
 
 
 def navs_on(day):
-    """All SIF NAVs on a date, stepping back up to 7 days for holidays."""
+    """Each strategy's latest NAV on or before a date, looking back up to 7 days.
+
+    AMFI's file for a weekend or holiday can hold only the few strategies that publish
+    that day, so each strategy takes its own most recent NAV rather than the first
+    non-empty day."""
+    out, first = {}, None
     for back in range(8):
         d = day - dt.timedelta(days=back)
         js = get("/sif-nav-history?query_type=all_for_date&from_date=" + d.isoformat())
-        out = {}
         for h in js.get("data") or []:
             for sc in h["schemes"]:
                 for n in sc["navs"]:
-                    out[n["SD_ID"]] = float(n["hNAV_Amt"])
-        if out:
-            return d, out
-    return day, {}
+                    if n["SD_ID"] not in out:
+                        out[n["SD_ID"]] = float(n["hNAV_Amt"])
+                        first = first or d
+    return (first or day), out
 
 
 def main():
@@ -136,6 +141,11 @@ def main():
     (ROOT / "landing/pulse-data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     import sys
     sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import build_nfo
+        build_nfo.build()
+    except Exception as e:  # the NFO watch must never block the Pulse refresh
+        print("NFO watch not refreshed:", e)
     import build_page
     build_page.build()
     print("%d strategies, NAV %s, AUM %s" % (len(funds), asof, per["period"]))

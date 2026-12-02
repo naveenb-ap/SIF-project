@@ -1360,6 +1360,8 @@ input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(-
   .aband .wrap { padding-block: 44px; }
   footer .wrap { padding-block: 28px 96px; }
 }
+/*__NFO_CSS__*/
+.pz-card.nfo { margin-bottom: 18px; }
 </style>
 
 <header class="topbar">
@@ -1398,7 +1400,7 @@ input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(-
       <img class="ahx-photo" fetchpriority="high" decoding="async" src="img/hero-vd.webp" alt="A distributor holding his NISM V-D certificate" width="702" height="1200">
       <div class="ahx-q q1" aria-hidden="true"><b>“One licence, both products”</b><span>NISM V-D covers MF and SIF</span></div>
       <div class="ahx-q q2" aria-hidden="true"><b data-closed="“Next batch opening soon”">“Classes start 16 Nov”</b><span data-closed="Join the waitlist · Free">8 live evenings · Free</span></div>
-      <div class="ahx-q q3" aria-hidden="true"><b>“₹38,287 cr and growing”</b><span>SIF assets in 11 months · AMFI</span></div>
+      <div class="ahx-q q3" aria-hidden="true"><b>“₹42,670 cr and growing”</b><span>SIF assets in 12 months · AMFI</span></div>
     </div>
   </div>
 </section>
@@ -1472,18 +1474,18 @@ input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(-
   <div class="wrap opp-wrap">
     <div class="section-head" style="margin:0">
       <h2 class="h2">The SIF opportunity</h2>
-      <p class="lede">SIF assets grew from ₹2,010 crore to ₹38,287 crore in 11 months. Every SIF sale needs a NISM V-D certified distributor.</p>
+      <p class="lede">SIF assets grew from ₹2,010 crore to ₹42,670 crore in 12 months, to October 2026. Every SIF sale needs a NISM V-D certified distributor.</p>
       <div class="opp-cards">
-        <div><b>19×</b><span>growth in SIF assets since the first SIF in Oct 2025</span></div>
-        <div><b>69%</b><span>of SIF money is in hybrid strategies, the conversation for FD and debt clients</span></div>
+        <div><b>21×</b><span>growth in SIF assets since the first SIF in Oct 2025</span></div>
+        <div><b>70%</b><span>of SIF money is in hybrid strategies, the conversation for FD and debt clients</span></div>
         <div><b>₹10 lakh</b><span>minimum per client, so every SIF client is a high-value client</span></div>
       </div>
       <button class="btn btn-flame" style="justify-self:start" type="button" data-open="decoder">Get Started</button>
     </div>
     <div class="opp" aria-label="SIF assets each month">
       <p class="opp-h">SIF assets at month-end, ₹ crore</p>
-      <svg id="oppChart" viewBox="0 0 460 220" role="img" aria-label="SIF assets rose from 2,010 crore in October 2025 to 38,287 crore in September 2026"></svg>
-      <p class="opp-note">Source: AMFI. 17 SIF brands with assets at end of Sep 2026.</p>
+      <svg id="oppChart" viewBox="0 0 460 220" role="img" aria-label="SIF assets rose from 2,010 crore in October 2025 to 42,670 crore in October 2026"></svg>
+      <p class="opp-note">Source: AMFI monthly SIF data, Oct 2025 to Oct 2026.</p>
     </div>
   </div>
 </section>
@@ -1496,11 +1498,17 @@ input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(-
     </div>
 
     <div class="pz-kpis">
-      <div><span class="l">SIF assets, Sep 2026</span><b>₹38,287 cr</b><span class="s">19× since Oct 2025</span></div>
-      <div><span class="l">Net inflow, Sep</span><b>₹7,578 cr</b><span class="s">−1.6% vs August</span></div>
-      <div><span class="l">Investor folios</span><b>1,56,483</b><span class="s">+30,944 in September</span></div>
+      <div><span class="l">SIF assets, Oct 2026</span><b>₹42,670 cr</b><span class="s">+11.4% vs September</span></div>
+      <div><span class="l">Net inflow, Oct</span><b>₹5,150 cr</b><span class="s">−32% vs September</span></div>
+      <div><span class="l">New strategies, Oct</span><b>3</b><span class="s">₹679 cr raised in NFOs</span></div>
       <div><span class="l">Live strategies</span><b id="pzN">__PZ_N__</b><span class="s"><span id="pzUp">__PZ_UP__</span> up today</span></div>
       <div><span class="l">SIF brands with a live NAV</span><b id="pzB">__PZ_B__</b><span class="s">as of the latest NAV date</span></div>
+    </div>
+
+    <div class="pz-card nfo" id="nfo">
+      <div class="nfo-head"><h3>SIF NFO watch: open now and opening soon</h3><p class="pz-cap" id="nfoCap">__NFO_CAP__</p></div>
+      <div class="nfo-list">__NFO_ROWS__</div>
+      <p class="nfo-note">Source: AMFI SIF NFO listings and the strategies’ information documents (ISIDs). Dates are as filed by the fund houses and can change; read the ISID before investing. Listed for information only, not a recommendation. SIFs need a minimum of ₹10 lakh per investor across a fund house’s SIF strategies.</p>
     </div>
 
     <div class="pz-two">
@@ -1544,7 +1552,7 @@ input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(-
       <div class="pz-foot"><span id="pzCount"></span><button class="btn btn-ghost btn-sm" type="button" id="pzMore">Show all strategies</button></div>
     </div>
 
-    <p class="tk-note">Source: AMFI SIF APIs (amfiindia.com). NAV and returns on the Regular plan, growth option; 1D on the Direct plan. Returns are absolute, not annualised; since-launch is measured from the allotment price. Launched is AMFI’s launch date for the strategy; returns count from its first published NAV, which can be a few weeks later. “–” means there is no NAV for the start of that period; 12M appears once a strategy has a NAV from 12 months ago. Since-launch returns cover different periods, so compare them alongside the launch date. Strategy AUM is AMFI’s quarterly average. Industry assets, flows and folios are from AMFI’s monthly SIF data for September 2026. Listed for information only, not ranked or recommended; a short-term move says nothing about a strategy’s quality or future returns.</p>
+    <p class="tk-note">Source: AMFI SIF APIs (amfiindia.com). NAV and returns on the Regular plan, growth option; 1D on the Direct plan. Returns are absolute, not annualised; since-launch is measured from the allotment price. Launched is AMFI’s launch date for the strategy; returns count from its first published NAV, which can be a few weeks later. “–” means there is no NAV for the start of that period; 12M appears once a strategy has a NAV from 12 months ago. Since-launch returns cover different periods, so compare them alongside the launch date. Strategy AUM is AMFI’s quarterly average. Industry assets, flows and new strategies are from AMFI’s monthly data for October 2026 (AMFI Monthly Note). Listed for information only, not ranked or recommended; a short-term move says nothing about a strategy’s quality or future returns.</p>
   </div>
 </section>
 
@@ -1742,7 +1750,7 @@ const BD = (function(){
 })();
 const DATA = __SIFDATA__;
 const PULSE = __PULSEDATA__;
-const AUM = [["Oct 25",2010],["Nov 25",2932],["Dec 25",4892],["Jan 26",6564],["Feb 26",9711],["Mar 26",10620],["Apr 26",12329],["May 26",13814],["Jun 26",17858],["Jul 26",23177],["Aug 26",31175],["Sep 26",38287]];
+const AUM = [["Oct 25",2010],["Nov 25",2932],["Dec 25",4892],["Jan 26",6564],["Feb 26",9711],["Mar 26",10620],["Apr 26",12329],["May 26",13814],["Jun 26",17858],["Jul 26",23177],["Aug 26",31175],["Sep 26",38287],["Oct 26",42670]];
 const BRANDS = [["Altiva",13221],["iSIF",6146],["Magnum",5591],["qsif",3814],["Infinity",3041],["RedHex",1523],["DynaSIF",1132],["Titanium",878],["Apex",699],["Prism",478],["Platinum",386],["SUMMIT",378],["Arudha",292],["Diviniti",246],["Sapphire",212],["Arthaya",131],["WSIF",119]];
 const DOCS = [
   {id:"D", tab:"learn", aud:"partner", file:"AssetPlus-SIF-Decoder-Nov-2026.pdf", t:"SIF Decoder · Nov 2026", d:"Our flagship research: basics, our view, our evaluation framework, coverage and the performance tracker.", q:"", pages:27},
@@ -1792,7 +1800,7 @@ $("#asof3").textContent = DATA.asof;
 /* Hero opportunity chart */
 (function oppChart(){
   const svg = $("#oppChart"); if (!svg) return;
-  const W = 460, H = 220, L = 8, R = 8, T = 26, B = 24, max = 42000, bw = (W - L - R) / AUM.length;
+  const W = 460, H = 220, L = 8, R = 8, T = 26, B = 24, max = Math.max(...AUM.map(d => d[1])) * 1.02, bw = (W - L - R) / AUM.length;
   let g = "";
   AUM.forEach((d, i) => {
     const x = L + i * bw + bw * .18, w = bw * .64, h = (H - T - B) * d[1] / max, y = H - B - h, last = i === AUM.length - 1, first = i === 0;
@@ -2275,7 +2283,7 @@ $("#lib").addEventListener("click", e => { const b = e.target.closest("[data-doc
 renderLib();
 
 /* Popups: starter kit, notify, LMS, callback */
-const starterSideUnused = '<p class="eyebrow">Free for partners</p><h3>SIF Decoder + starter kit</h3><ul><li>SIF Decoder, Oct 2026: our flagship research</li><li>What is a SIF? (2-page explainer)</li><li>Why get SIF certified (the market story)</li><li>SIF in one picture: history and wealth math</li><li>A seat in the free NISM V-D live batch, 16 Nov</li></ul><div class="proof">SIF assets grew 19× in 11 months to ₹38,287 crore. Clients are already asking.</div>';
+const starterSideUnused = '<p class="eyebrow">Free for partners</p><h3>SIF Decoder + starter kit</h3><ul><li>SIF Decoder, Oct 2026: our flagship research</li><li>What is a SIF? (2-page explainer)</li><li>Why get SIF certified (the market story)</li><li>SIF in one picture: history and wealth math</li><li>A seat in the free NISM V-D live batch, 16 Nov</li></ul><div class="proof">SIF assets grew 21× in 12 months to ₹42,670 crore. Clients are already asking.</div>';
 function openStarter(source){
   store.set("ap_sif_popup", String(Date.now()));
   track("popup_open", {trigger: source});
@@ -2593,6 +2601,7 @@ function showNudge(src){
     '<a class="btn btn-flame" href="' + esc(w.url) + '" target="_blank" rel="noopener" onclick="track(\'register_click\',{where:\'kit-webinar\'})">' + esc(w.cta || "Register") + '</a></div>';
 })();
 
+/*__NFO_JS__*/
 (function firstVisit(){
   if (location.hash === "#register") { setTimeout(() => openStarter("link"), 400); return; }
   let seen = null; try { seen = sessionStorage.getItem("ap_sif_pop_s"); sessionStorage.setItem("ap_sif_pop_s", "1"); } catch(e){}

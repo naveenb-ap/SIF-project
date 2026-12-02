@@ -24,7 +24,15 @@ def build():
         funds.append(g)
     asof = dt.date.fromisoformat(pulse["asof"]).strftime("%-d %b %Y")
     data = json.dumps({"asof": asof, "aum": pulse["aumPeriod"], "funds": funds, "cats": pulse["cats"]}, ensure_ascii=False, separators=(",", ":"))
-    html = TEMPLATE.replace("__DATA__", data).replace("__ASOF__", asof)
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_nfo
+    nfo_path = ROOT / "landing/nfo-data.json"
+    rows, cap = build_nfo.render(json.loads(nfo_path.read_text()) if nfo_path.exists() else {"items": []})
+    nfo_html = ('<div class="nfo-box"><div class="nfo-head"><h2>SIF NFO watch</h2><p class="sub">' + cap + '</p></div><div class="nfo-list">' + rows +
+                '</div><p class="note">Source: AMFI SIF NFO listings and the strategies’ information documents (ISIDs). Dates are as filed by the fund houses and can change; read the ISID before investing. Listed for information only, not a recommendation. SIFs need a minimum of ₹10 lakh per investor across a fund house’s SIF strategies.</p></div>') if rows else ''
+    html = (TEMPLATE.replace("__DATA__", data).replace("__ASOF__", asof).replace("__NFO__", nfo_html)
+            .replace("/*__NFO_CSS__*/", build_nfo.CSS).replace("/*__NFO_JS__*/", build_nfo.JS))
     (ROOT / "landing/pulse-embed.html").write_text(html)
 
 
@@ -57,10 +65,13 @@ th button{all:unset;cursor:pointer}td.r,th.r{text-align:right}tr:last-child td{b
 .up{color:var(--pos)}.dn{color:var(--neg)}.na{color:var(--muted)}
 .si{font-weight:700;padding:2px 7px;border-radius:6px}.si.up{background:var(--posbg)}.si.dn{background:var(--negbg)}
 .note{font-size:11.5px;color:var(--muted);margin-top:12px}
+.nfo-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}.nfo-box h2{font:700 17px Geist,Inter,sans-serif;color:var(--brand);margin:0}
+/*__NFO_CSS__*/
 @media(max-width:700px){.k{grid-template-columns:1fr 1fr}.k div:nth-child(3){border-left:0}.k div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style></head><body><div class="w">
 <div class="top"><div><h1>SIF Pulse</h1><div class="sub">Every live SIF strategy, from AMFI. NAV as of __ASOF__.</div></div><span class="live"><i></i>Updated every evening</span></div>
 <div class="k" id="k"></div>
+__NFO__
 <div class="bar"><div class="chips" id="chips"></div><input id="q" type="search" placeholder="Search strategy, brand or AMC" aria-label="Search strategies"></div>
 <div class="tb"><table id="t"><thead><tr>
 <th data-k="name"><button>Strategy</button></th><th data-k="cat"><button>Category</button></th><th data-k="launch"><button>Launched</button></th>
@@ -84,6 +95,7 @@ function draw(){const q=$("#q").value.trim().toLowerCase();let r=F.filter(f=>(cu
 r.sort((a,b)=>{const x=a[sk],y=b[sk];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return typeof x==="string"?x.localeCompare(y)*sd:(x-y)*sd;});
 $("#t tbody").innerHTML=r.map(f=>'<tr><td class="n"><b>'+esc(f.name)+"</b><small>"+esc(f.amc)+'</small></td><td><span class="p">'+esc(f.cat)+"</span></td><td>"+ld(f.launch)+'</td><td class="r">'+(f.aum==null?"–":f.aum.toLocaleString("en-IN"))+'</td><td class="r">'+f.nav.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+"</td>"+["d1","m1","m3","m6","m12"].map(k=>'<td class="r '+cl(f[k])+'">'+pct(f[k])+"</td>").join("")+'<td class="r"><span class="si '+cl(f.si)+'">'+pct(f.si)+"</span></td></tr>").join("")||'<tr><td colspan="11">No strategy matches.</td></tr>';}
 draw();
+/*__NFO_JS__*/
 </script></body></html>
 '''
 

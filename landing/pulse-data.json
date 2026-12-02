@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-09",
+ "asof": "2026-12-01",
  "aumPeriod": "July - September 2026",
  "funds": [
   {
@@ -8,14 +8,14 @@
    "amc": "Edelweiss",
    "cat": "Hybrid Long-Short",
    "aum": 8322,
-   "nav": 10.9894,
+   "nav": 11.0518,
    "launch": "2025-10-01",
    "sd": "SIF-11",
-   "m1": 0.64,
-   "m3": 0.07,
-   "m6": 4.3,
-   "m12": 9.4,
-   "si": 9.89
+   "m1": 1.77,
+   "m3": 0.25,
+   "m6": 4.28,
+   "m12": 9.31,
+   "si": 10.52
   },
   {
    "name": "Magnum Hybrid Long-Short",
@@ -23,14 +23,14 @@
    "amc": "SBI",
    "cat": "Hybrid Long-Short",
    "aum": 3899,
-   "nav": 10.4514,
+   "nav": 10.5446,
    "launch": "2025-10-01",
    "sd": "SIF-13",
-   "m1": 1.66,
-   "m3": -0.52,
-   "m6": 2.24,
-   "m12": 4.62,
-   "si": 4.51
+   "m1": 2.93,
+   "m3": 0.07,
+   "m6": 3.18,
+   "m12": 4.11,
+   "si": 5.45
   },
   {
    "name": "iSIF Equity Ex-Top 100 Long-Short",
@@ -38,14 +38,14 @@
    "amc": "ICICI Prudential",
    "cat": "Equity Ex-Top 100",
    "aum": 2334,
-   "nav": 10.23,
+   "nav": 10.46,
    "launch": "2026-01-16",
    "sd": "SIF-33",
-   "m1": 0.2,
-   "m3": -2.29,
-   "m6": 2.51,
+   "m1": 6.3,
+   "m3": 0.19,
+   "m6": 5.76,
    "m12": null,
-   "si": 2.3
+   "si": 4.6
   },
   {
    "name": "Infinity Hybrid Long-Short",
@@ -53,14 +53,14 @@
    "amc": "Kotak Mahindra",
    "cat": "Hybrid Long-Short",
    "aum": 1473,
-   "nav": 10.514,
+   "nav": 10.615,
    "launch": "2026-06-15",
    "sd": "SIF-146",
-   "m1": 1.59,
-   "m3": 2.96,
+   "m1": 2.41,
+   "m3": 2.81,
    "m6": null,
    "m12": null,
-   "si": 5.14
+   "si": 6.15
   },
   {
    "name": "iSIF Hybrid Long-Short",
@@ -68,14 +68,14 @@
    "amc": "ICICI Prudential",
    "cat": "Hybrid Long-Short",
    "aum": 1221,
-   "nav": 10.6909,
+   "nav": 10.9276,
    "launch": "2026-01-16",
    "sd": "SIF-35",
-   "m1": 4.42,
-   "m3": 0.18,
-   "m6": 7.97,
+   "m1": 7.81,
+   "m3": 3.19,
+   "m6": 11.17,
    "m12": null,
-   "si": 6.91
+   "si": 9.28
   },
   {
    "name": "Altiva Equity Ex-Top 100 Long-Short",
@@ -83,14 +83,14 @@
    "amc": "Edelweiss",
    "cat": "Equity Ex-Top 100",
    "aum": 1131,
-   "nav": 10.4816,
+   "nav": 10.8176,
    "launch": "2026-05-18",
    "sd": "SIF-122",
-   "m1": -0.34,
-   "m3": -5.91,
+   "m1": 9.4,
+   "m3": -2.59,
    "m6": null,
    "m12": null,
-   "si": 4.82
+   "si": 8.18
   },
   {
    "name": "RedHex Hybrid Long-Short",
@@ -98,14 +98,14 @@
    "amc": "HSBC",
    "cat": "Hybrid Long-Short",
    "aum": 966,
-   "nav": 10.2936,
+   "nav": 10.3024,
    "launch": "2026-06-02",
    "sd": "SIF-128",
-   "m1": 0.77,
-   "m3": 1.48,
+   "m1": 0.93,
+   "m3": 1.1,
    "m6": null,
    "m12": null,
-   "si": 2.94
+   "si": 3.02
   },
   {
    "name": "iSIF Active Asset Allocator Long-Short",
@@ -113,14 +113,14 @@
    "amc": "ICICI Prudential",
    "cat": "Active Asset Allocator",
    "aum": 875,
-   "nav": 10.4189,
+   "nav": 10.4575,
    "launch": "2026-05-19",
    "sd": "SIF-124",
-   "m1": 2.09,
-   "m3": 0.3,
+   "m1": 2.8,
+   "m3": 0.46,
    "m6": null,
    "m12": null,
-   "si": 4.19
+   "si": 4.57
   },
   {
    "name": "qSIF Equity Long-Short",
@@ -128,14 +128,14 @@
    "amc": "Quant",
    "cat": "Equity Long-Short",
    "aum": 830,
-   "nav": 11.2382,
+   "nav": 11.2623,
    "launch": "2025-09-17",
    "sd": "SIF-3",
-   "m1": 4.16,
-   "m3": 1.29,
-   "m6": 11.19,
-   "m12": 11.3,
-   "si": 12.38
+   "m1": 4.65,
+   "m3": 1.71,
+   "m6": 10.4,
+   "m12": 11.75,
+   "si": 12.62
   },
   {
    "name": "qSIF Equity Ex-Top 100 Long-Short",
@@ -143,14 +143,14 @@
    "amc": "Quant",
    "cat": "Equity Ex-Top 100",
    "aum": 643,
-   "nav": 11.537,
+   "nav": 11.5746,
    "launch": "2025-10-24",
    "sd": "SIF-25",
-   "m1": 3.9,
-   "m3": 0.53,
+   "m1": 5.75,
+   "m3": 1.23,
    "m6": 15.62,
-   "m12": null,
-   "si": 15.37
+   "m12": 16.25,
+   "si": 15.75
   },
   {
    "name": "Titanium Hybrid Long-Short",
@@ -158,14 +158,14 @@
    "amc": "Tata",
    "cat": "Hybrid Long-Short",
    "aum": 578,
-   "nav": 10.391,
+   "nav": 10.6325,
    "launch": "2025-11-24",
    "sd": "SIF-29",
-   "m1": 5.46,
-   "m3": 2.13,
-   "m6": 4.96,
+   "m1": 7.83,
+   "m3": 4.81,
+   "m6": 7.85,
    "m12": null,
-   "si": 3.91
+   "si": 6.33
   },
   {
    "name": "Magnum Equity Ex-Top 100 Long-Short",
@@ -173,14 +173,14 @@
    "amc": "SBI",
    "cat": "Equity Ex-Top 100",
    "aum": 526,
-   "nav": 9.801,
+   "nav": 10.0505,
    "launch": "2026-08-07",
    "sd": "SIF-157",
-   "m1": 1.11,
+   "m1": 7.43,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": -1.99
+   "si": 0.5
   },
   {
    "name": "iSIF Equity Long-Short",
@@ -188,14 +188,14 @@
    "amc": "ICICI Prudential",
    "cat": "Equity Long-Short",
    "aum": 518,
-   "nav": 10.64,
+   "nav": 10.96,
    "launch": "2026-05-19",
    "sd": "SIF-126",
-   "m1": 1.62,
-   "m3": -0.37,
+   "m1": 6.72,
+   "m3": 1.48,
    "m6": null,
    "m12": null,
-   "si": 6.4
+   "si": 9.6
   },
   {
    "name": "DynaSIF Equity Long-Short",
@@ -203,14 +203,14 @@
    "amc": "360 ONE",
    "cat": "Equity Long-Short",
    "aum": 383,
-   "nav": 10.4151,
+   "nav": 10.623,
    "launch": "2026-02-06",
    "sd": "SIF-55",
-   "m1": 3.18,
-   "m3": -3.05,
-   "m6": 0.81,
+   "m1": 6.84,
+   "m3": 0.39,
+   "m6": 3.84,
    "m12": null,
-   "si": 4.15
+   "si": 6.23
   },
   {
    "name": "qSIF Active Asset Allocator Long-Short",
@@ -218,14 +218,14 @@
    "amc": "Quant",
    "cat": "Active Asset Allocator",
    "aum": 372,
-   "nav": 12.9178,
+   "nav": 12.919,
    "launch": "2026-04-02",
    "sd": "SIF-93",
-   "m1": 0.38,
-   "m3": 12.24,
-   "m6": 28.28,
+   "m1": 2.88,
+   "m3": 12.23,
+   "m6": 25.92,
    "m12": null,
-   "si": 29.18
+   "si": 29.19
   },
   {
    "name": "Platinum Hybrid Long-Short",
@@ -233,14 +233,14 @@
    "amc": "Mirae Asset",
    "cat": "Hybrid Long-Short",
    "aum": 327,
-   "nav": 10.214,
+   "nav": 10.284,
    "launch": "2026-05-20",
    "sd": "SIF-136",
-   "m1": 2.11,
-   "m3": 0.0,
+   "m1": 2.49,
+   "m3": 0.95,
    "m6": null,
    "m12": null,
-   "si": 2.14
+   "si": 2.84
   },
   {
    "name": "qSIF Hybrid Long-Short",
@@ -248,14 +248,14 @@
    "amc": "Quant",
    "cat": "Hybrid Long-Short",
    "aum": 321,
-   "nav": 12.7461,
+   "nav": 12.8791,
    "launch": "2025-09-25",
    "sd": "SIF-7",
-   "m1": -1.12,
-   "m3": 15.59,
-   "m6": 21.89,
-   "m12": 27.29,
-   "si": 27.46
+   "m1": 3.82,
+   "m3": 16.83,
+   "m6": 24.43,
+   "m12": 28.76,
+   "si": 28.79
   },
   {
    "name": "Titanium Equity Long-Short",
@@ -263,14 +263,14 @@
    "amc": "Tata",
    "cat": "Equity Long-Short",
    "aum": 301,
-   "nav": 10.5803,
+   "nav": 10.9386,
    "launch": "2026-04-27",
    "sd": "SIF-102",
-   "m1": 4.58,
-   "m3": 0.28,
-   "m6": null,
+   "m1": 9.48,
+   "m3": 3.82,
+   "m6": 9.7,
    "m12": null,
-   "si": 5.8
+   "si": 9.39
   },
   {
    "name": "Diviniti Equity Long-Short",
@@ -278,14 +278,14 @@
    "amc": "ITI",
    "cat": "Equity Long-Short",
    "aum": 300,
-   "nav": 907.0653,
+   "nav": 933.4254,
    "launch": "2025-11-10",
    "sd": "SIF-21",
-   "m1": 5.04,
-   "m3": -3.87,
-   "m6": -2.36,
+   "m1": 9.71,
+   "m3": 0.85,
+   "m6": 2.92,
    "m12": null,
-   "si": -9.29
+   "si": -6.66
   },
   {
    "name": "DynaSIF Active Asset Allocator Long-Short",
@@ -293,14 +293,14 @@
    "amc": "360 ONE",
    "cat": "Active Asset Allocator",
    "aum": 265,
-   "nav": 10.4619,
+   "nav": 10.3668,
    "launch": "2026-03-06",
    "sd": "SIF-87",
-   "m1": 0.76,
-   "m3": -0.28,
-   "m6": 3.38,
+   "m1": 0.7,
+   "m3": -1.06,
+   "m6": 1.92,
    "m12": null,
-   "si": 4.62
+   "si": 3.67
   },
   {
    "name": "Prism Hybrid Long-Short",
@@ -308,14 +308,14 @@
    "amc": "Jio BlackRock",
    "cat": "Hybrid Long-Short",
    "aum": 227,
-   "nav": 10.2812,
+   "nav": 10.3038,
    "launch": "2026-06-29",
    "sd": "SIF-138",
-   "m1": 0.9,
-   "m3": 1.7,
+   "m1": 0.97,
+   "m3": 1.3,
    "m6": null,
    "m12": null,
-   "si": 2.81
+   "si": 3.04
   },
   {
    "name": "Summit Equity Long-Short",
@@ -323,14 +323,14 @@
    "amc": "Invesco",
    "cat": "Equity Long-Short",
    "aum": 218,
-   "nav": 10.81,
+   "nav": 11.18,
    "launch": "2026-07-02",
    "sd": "SIF-150",
-   "m1": 6.5,
-   "m3": 4.85,
+   "m1": 9.72,
+   "m3": 6.27,
    "m6": null,
    "m12": null,
-   "si": 8.1
+   "si": 11.8
   },
   {
    "name": "Sapphire Equity Long-Short",
@@ -338,14 +338,14 @@
    "amc": "Franklin Templeton",
    "cat": "Equity Long-Short",
    "aum": 208,
-   "nav": 1021.5878,
+   "nav": 1047.0955,
    "launch": "2026-04-10",
    "sd": "SIF-95",
-   "m1": 6.77,
-   "m3": -0.62,
-   "m6": 2.61,
+   "m1": 9.43,
+   "m3": 3.32,
+   "m6": 6.31,
    "m12": null,
-   "si": 2.16
+   "si": 4.71
   },
   {
    "name": "DynaSIF Equity Ex-Top 100 Long-Short",
@@ -353,14 +353,14 @@
    "amc": "360 ONE",
    "cat": "Equity Ex-Top 100",
    "aum": 205,
-   "nav": 11.0977,
+   "nav": 11.3326,
    "launch": "2026-06-05",
    "sd": "SIF-143",
-   "m1": -0.43,
-   "m3": 2.15,
+   "m1": 7.1,
+   "m3": 3.25,
    "m6": null,
    "m12": null,
-   "si": 10.98
+   "si": 13.33
   },
   {
    "name": "Apex Hybrid Long-Short",
@@ -368,14 +368,14 @@
    "amc": "Aditya Birla Sun Life",
    "cat": "Hybrid Long-Short",
    "aum": 170,
-   "nav": 10.8989,
+   "nav": 10.9894,
    "launch": "2026-03-06",
    "sd": "SIF-80",
-   "m1": 1.6,
-   "m3": 2.57,
-   "m6": 8.34,
+   "m1": 2.3,
+   "m3": 2.49,
+   "m6": 9.02,
    "m12": null,
-   "si": 8.99
+   "si": 9.89
   },
   {
    "name": "Arudha Hybrid Long-Short",
@@ -383,14 +383,14 @@
    "amc": "Bandhan",
    "cat": "Hybrid Long-Short",
    "aum": 133,
-   "nav": 10.439,
+   "nav": 10.447,
    "launch": "2026-01-09",
    "sd": "SIF-40",
    "m1": 0.42,
-   "m3": 0.68,
-   "m6": 2.92,
+   "m3": 0.71,
+   "m6": 2.96,
    "m12": null,
-   "si": 4.39
+   "si": 4.47
   },
   {
    "name": "Arthaya Equity Long-Short",
@@ -398,14 +398,14 @@
    "amc": "Union",
    "cat": "Equity Long-Short",
    "aum": 131,
-   "nav": 10.2614,
+   "nav": 10.6551,
    "launch": "2026-05-04",
    "sd": "SIF-114",
-   "m1": 5.61,
-   "m3": 1.11,
-   "m6": null,
+   "m1": 10.03,
+   "m3": 7.17,
+   "m6": 6.57,
    "m12": null,
-   "si": 2.61
+   "si": 6.55
   },
   {
    "name": "Arudha Equity Long-Short",
@@ -413,14 +413,14 @@
    "amc": "Bandhan",
    "cat": "Equity Long-Short",
    "aum": 118,
-   "nav": 10.425,
+   "nav": 10.649,
    "launch": "2026-03-05",
    "sd": "SIF-62",
-   "m1": 4.4,
-   "m3": -1.05,
-   "m6": 2.31,
+   "m1": 6.54,
+   "m3": 1.55,
+   "m6": 6.48,
    "m12": null,
-   "si": 4.25
+   "si": 6.49
   },
   {
    "name": "Apex Equity Ex-Top 100 Long-Short",
@@ -428,14 +428,14 @@
    "amc": "Aditya Birla Sun Life",
    "cat": "Equity Ex-Top 100",
    "aum": 77,
-   "nav": 9.99,
+   "nav": 10.29,
    "launch": "2026-08-10",
    "sd": "SIF-156",
-   "m1": -0.5,
-   "m3": null,
+   "m1": 3.63,
+   "m3": 2.8,
    "m6": null,
    "m12": null,
-   "si": -0.1
+   "si": 2.9
   },
   {
    "name": "WSIF Equity Ex-Top 100 Long-Short",
@@ -443,14 +443,14 @@
    "amc": "The Wealth Company",
    "cat": "Equity Ex-Top 100",
    "aum": 57,
-   "nav": 10.4829,
+   "nav": 10.8826,
    "launch": "2026-04-15",
    "sd": "SIF-105",
-   "m1": 2.69,
-   "m3": -3.11,
-   "m6": 4.9,
+   "m1": 10.92,
+   "m3": 1.59,
+   "m6": 10.65,
    "m12": null,
-   "si": 4.83
+   "si": 8.83
   },
   {
    "name": "qSIF Sector Rotation Long-Short",
@@ -458,14 +458,14 @@
    "amc": "Quant",
    "cat": "Sector Rotation",
    "aum": 49,
-   "nav": 10.679,
+   "nav": 10.6396,
    "launch": "2026-04-27",
    "sd": "SIF-117",
-   "m1": 4.82,
-   "m3": 5.05,
-   "m6": null,
+   "m1": 3.21,
+   "m3": 3.6,
+   "m6": 5.6,
    "m12": null,
-   "si": 6.79
+   "si": 6.4
   },
   {
    "name": "Apex Equity Long-Short",
@@ -473,14 +473,14 @@
    "amc": "Aditya Birla Sun Life",
    "cat": "Equity Long-Short",
    "aum": 39,
-   "nav": 10.4,
+   "nav": 10.76,
    "launch": "2026-08-10",
    "sd": "SIF-154",
-   "m1": 5.16,
-   "m3": null,
+   "m1": 9.02,
+   "m3": 7.49,
    "m6": null,
    "m12": null,
-   "si": 4.0
+   "si": 7.6
   },
   {
    "name": "WSIF Equity Long-Short",
@@ -488,14 +488,14 @@
    "amc": "The Wealth Company",
    "cat": "Equity Long-Short",
    "aum": 36,
-   "nav": 10.5276,
+   "nav": 10.9414,
    "launch": "2026-04-15",
    "sd": "SIF-111",
-   "m1": 5.28,
-   "m3": -1.69,
-   "m6": 5.3,
+   "m1": 11.18,
+   "m3": 4.17,
+   "m6": 11.24,
    "m12": null,
-   "si": 5.28
+   "si": 9.41
   },
   {
    "name": "Altiva Equity Long-Short",
@@ -503,14 +503,29 @@
    "amc": "Edelweiss",
    "cat": "Equity Long-Short",
    "aum": 8,
-   "nav": 10.8416,
+   "nav": 11.2601,
    "launch": "2026-09-10",
    "sd": "SIF-161",
-   "m1": 8.29,
+   "m1": 11.56,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": 8.42
+   "si": 12.6
+  },
+  {
+   "name": "Select Equity Ex-Top 100 Long-Short",
+   "brand": "Select",
+   "amc": "Sundaram",
+   "cat": "Equity Ex-Top 100",
+   "aum": null,
+   "nav": 10.4288,
+   "launch": "2026-10-21",
+   "sd": "SIF-190",
+   "m1": null,
+   "m3": null,
+   "m6": null,
+   "m12": null,
+   "si": 4.29
   },
   {
    "name": "MSIF Equity Long-Short",
@@ -518,14 +533,14 @@
    "amc": "Mahindra Manulife",
    "cat": "Equity Long-Short",
    "aum": null,
-   "nav": 10.3234,
+   "nav": 10.4923,
    "launch": "2026-09-30",
    "sd": "SIF-174",
-   "m1": null,
+   "m1": 4.54,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": 3.23
+   "si": 4.92
   },
   {
    "name": "Summit Active Asset Allocator Long-Short",
@@ -533,14 +548,14 @@
    "amc": "Invesco",
    "cat": "Active Asset Allocator",
    "aum": null,
-   "nav": 10.03,
+   "nav": 10.1047,
    "launch": "2026-10-12",
    "sd": "SIF-177",
    "m1": null,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": 0.3
+   "si": 1.05
   },
   {
    "name": "Titanium Active Asset Allocator Long-Short",
@@ -548,14 +563,14 @@
    "amc": "Tata",
    "cat": "Active Asset Allocator",
    "aum": null,
-   "nav": 10.0891,
+   "nav": 10.1541,
    "launch": "2026-09-23",
    "sd": "SIF-169",
-   "m1": null,
+   "m1": 1.02,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": 0.89
+   "si": 1.54
   },
   {
    "name": "Eminence Hybrid Long-Short",
@@ -563,25 +578,40 @@
    "amc": "AlphaGrep",
    "cat": "Hybrid Long-Short",
    "aum": null,
-   "nav": 10.0178,
+   "nav": 9.9791,
    "launch": "2026-10-14",
    "sd": "SIF-183",
    "m1": null,
    "m3": null,
    "m6": null,
    "m12": null,
-   "si": 0.18
+   "si": -0.21
+  },
+  {
+   "name": "H-SIF Hybrid Long-Short",
+   "brand": "H-SIF",
+   "amc": "HDFC",
+   "cat": "Hybrid Long-Short",
+   "aum": null,
+   "nav": 10.0018,
+   "launch": "2026-11-13",
+   "sd": "SIF-192",
+   "m1": null,
+   "m3": null,
+   "m6": null,
+   "m12": null,
+   "si": 0.02
   }
  ],
  "cats": [
   {
    "name": "Hybrid Long-Short",
-   "n": 12,
+   "n": 13,
    "aum": 17637
   },
   {
    "name": "Equity Ex-Top 100",
-   "n": 7,
+   "n": 8,
    "aum": 4973
   },
   {
@@ -705,9 +735,9 @@
   }
  ],
  "periodDates": {
-  "m1": "2026-10-09",
-  "m3": "2026-08-10",
-  "m6": "2026-05-11",
-  "m12": "2025-11-07"
+  "m1": "2026-10-31",
+  "m3": "2026-09-01",
+  "m6": "2026-06-02",
+  "m12": "2025-12-01"
  }
 }

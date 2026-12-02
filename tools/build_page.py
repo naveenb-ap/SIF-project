@@ -61,6 +61,11 @@ def prerender(body, nav, pulse):
         "__PZ_B__": str(len({f["brand"] for f in funds})),
         "__PS_TXT__": "<b>%d strategies</b> · NAV %s · %d of %d up on the day · launch date, 1M to 12M returns" % (len(funds), day.strftime("%-d %b"), up, len(rows)),
     }
+    import build_nfo
+    nfo_path = ROOT / "landing/nfo-data.json"
+    nfo = json.loads(nfo_path.read_text()) if nfo_path.exists() else {"asof": pulse["asof"], "items": []}
+    rows, cap = build_nfo.render(nfo)
+    rep.update({"__NFO_ROWS__": rows, "__NFO_CAP__": cap, "/*__NFO_CSS__*/": build_nfo.CSS, "/*__NFO_JS__*/": build_nfo.JS})
     for k, v in rep.items():
         body = body.replace(k, v)
 
