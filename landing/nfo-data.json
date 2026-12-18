@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16",
+ "asof": "2026-12-18",
  "items": [
   {
    "name": "MSIF Hybrid Long-Short",
@@ -72,6 +72,30 @@
    "min": "₹10 lakh",
    "doc": "https://portal.amfiindia.com/spages/S-48.pdf",
    "id": "S-48"
+  },
+  {
+   "name": "CLASSIF HYBRID LONG-SHORT FUND",
+   "amc": "UTI",
+   "cat": "Hybrid Long-Short",
+   "type": "Open-ended",
+   "open": "2027-01-04",
+   "close": "2027-01-18",
+   "reopen": null,
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-50.pdf",
+   "id": "S-50"
+  },
+  {
+   "name": "WSIF Hybrid Long-Short",
+   "amc": "",
+   "cat": "Hybrid Long-Short",
+   "type": "Open-ended",
+   "open": "2027-01-06",
+   "close": "2027-01-20",
+   "reopen": null,
+   "min": "₹10 lakh",
+   "doc": "https://portal.amfiindia.com/spages/S-49.pdf",
+   "id": "S-49"
   }
  ]
 }
