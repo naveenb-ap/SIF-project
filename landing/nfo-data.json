@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-19",
  "items": [
   {
    "name": "MSIF Hybrid Long-Short",
@@ -24,18 +24,6 @@
    "min": "₹10 lakh",
    "doc": "https://portal.amfiindia.com/spages/S-42.pdf",
    "id": "S-42"
-  },
-  {
-   "name": "H-SIF Equity Ex-Top 100 Long-Short",
-   "amc": "HDFC",
-   "cat": "Equity Ex-Top 100",
-   "type": "Open-ended",
-   "open": "2026-12-04",
-   "close": "2026-12-18",
-   "reopen": null,
-   "min": "₹10 lakh",
-   "doc": "https://portal.amfiindia.com/spages/S-47.pdf",
-   "id": "S-47"
   },
   {
    "name": "Numa SIF Equity Long-Short",
